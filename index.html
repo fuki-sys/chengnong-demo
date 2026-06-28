@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>誠農食堂 ｜ 低碳里程餐盒</title>
+<meta name="description" content="誠農食堂・低碳里程餐盒：用一個便當，吃下最多在地物產。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#111111;
+    --paper:#ECECEC;
+    --deep:#344949;      /* 主色 深灰綠 */
+    --moss:#557571;      /* 莫蘭迪綠 */
+    --peach:#D9A68D;     /* 粉橘 */
+    --gold:#C9A86A;      /* 沙金（加深版，白底辨識度夠）*/
+    --body:#6B7280;
+    --line:#E3E6E6;
+    --en:'Montserrat',sans-serif;
+    --zh:'Noto Sans TC',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{background:var(--paper);color:var(--ink);font-family:var(--zh);-webkit-font-smoothing:antialiased}
+  body{overflow-x:hidden}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+
+  .kicker{font-family:var(--en);font-weight:600;text-transform:uppercase;letter-spacing:.38em;font-size:.72rem;color:var(--moss)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---- 導覽列 ---- */
+  nav{position:fixed;top:0;left:0;width:100%;z-index:50;display:flex;justify-content:space-between;align-items:center;
+      padding:18px 32px;mix-blend-mode:difference;color:#fff}
+  nav .brand{font-family:var(--en);font-weight:900;letter-spacing:.12em;font-size:1.05rem}
+  nav .links{display:flex;gap:26px;font-family:var(--en);font-weight:600;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase}
+  nav .links a{opacity:.85;transition:opacity .3s}
+  nav .links a:hover{opacity:1}
+  @media(max-width:720px){nav .links{display:none}}
+
+  /* ---- Hero ---- */
+  .hero{height:100vh;min-height:620px;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--deep)}
+  .hero .bg{position:absolute;inset:0;will-change:transform}
+  .hero .bg img{transform:scale(1.15);filter:brightness(.62)}
+  .hero .inner{position:relative;z-index:2;width:100%;padding:0 32px 7vh;color:#fff}
+  .hero h1{font-family:var(--zh);font-weight:900;line-height:.96;letter-spacing:-.01em;
+           font-size:clamp(3.4rem,11vw,10rem)}
+  .hero h1 span{display:block;overflow:hidden}
+  .hero h1 i{display:block;font-style:normal;transform:translateY(110%);transition:transform 1s cubic-bezier(.16,1,.3,1)}
+  .hero.show h1 i{transform:translateY(0)}
+  .hero .sub{margin-top:22px;max-width:430px;font-size:1.02rem;line-height:1.7;color:rgba(255,255,255,.82);
+             opacity:0;transform:translateY(20px);transition:all 1s ease .5s}
+  .hero.show .sub{opacity:1;transform:none}
+  .hero .est{position:absolute;top:42%;right:36px;writing-mode:vertical-rl;font-family:var(--en);
+             font-weight:600;letter-spacing:.4em;font-size:.7rem;color:rgba(255,255,255,.7)}
+  @media(max-width:720px){.hero .est{display:none}}
+
+  /* ---- 通用 reveal ---- */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.12s}
+  .reveal.d2{transition-delay:.24s}
+  .reveal.d3{transition-delay:.36s}
+
+  /* ---- 標語區 ---- */
+  .statement{padding:18vh 0}
+  .statement h2{font-weight:900;line-height:1.05;letter-spacing:-.01em;font-size:clamp(2.2rem,6.4vw,5.4rem)}
+  .statement h2 em{font-style:normal;color:var(--peach)}
+  .statement .note{margin-top:34px;max-width:520px;font-size:1.05rem;line-height:1.85;color:var(--body)}
+
+  /* ---- 數字列 ---- */
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:0 0 16vh}
+  .stat .n{font-family:var(--en);font-weight:900;font-size:clamp(2.6rem,7vw,5rem);line-height:1;color:var(--deep)}
+  .stat .l{margin-top:10px;font-size:.92rem;color:var(--body);line-height:1.6}
+  @media(max-width:720px){.stats{grid-template-columns:1fr;gap:38px}}
+
+  /* ---- 大圖視差段 ---- */
+  .feature{height:90vh;min-height:560px;position:relative;overflow:hidden;display:flex;align-items:center;background:var(--deep)}
+  .feature .bg{position:absolute;inset:-12% 0;will-change:transform}
+  .feature .bg img{filter:brightness(.66)}
+  .feature .copy{position:relative;z-index:2;color:#fff;padding:0 32px;max-width:760px}
+  .feature .copy h3{font-weight:900;font-size:clamp(2rem,5.5vw,4.4rem);line-height:1.04;letter-spacing:-.01em}
+  .feature .copy p{margin-top:20px;max-width:460px;font-size:1.02rem;line-height:1.8;color:rgba(255,255,255,.84)}
+
+  /* ---- 物產三欄 ---- */
+  .produce{padding:16vh 0}
+  .produce .head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+  .produce .head h3{font-weight:900;font-size:clamp(1.9rem,4.6vw,3.4rem);line-height:1.06;letter-spacing:-.01em}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .card .ph{aspect-ratio:4/5;overflow:hidden}
+  .card .ph img{transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+  .card:hover .ph img{transform:scale(1.06)}
+  .card .tx{padding:22px 22px 26px}
+  .card .tx .idx{font-family:var(--en);font-weight:900;color:var(--gold);font-size:.9rem;letter-spacing:.1em}
+  .card .tx h4{margin-top:8px;font-weight:700;font-size:1.25rem}
+  .card .tx p{margin-top:10px;font-size:.94rem;line-height:1.7;color:var(--body)}
+  @media(max-width:720px){.cards{grid-template-columns:1fr}}
+
+  /* ---- 深綠 共好循環 ---- */
+  .circle{background:var(--deep);color:#fff;padding:18vh 0}
+  .circle .kicker{color:var(--peach)}
+  .circle h3{font-weight:900;font-size:clamp(2rem,5.4vw,4.6rem);line-height:1.05;letter-spacing:-.01em;margin-top:18px;max-width:14ch}
+  .loop{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:60px}
+  .loop .step{border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
+  .loop .step .s{font-family:var(--en);font-weight:900;font-size:1rem;color:var(--gold)}
+  .loop .step h5{margin-top:14px;font-weight:700;font-size:1.15rem}
+  .loop .step p{margin-top:10px;font-size:.92rem;line-height:1.7;color:rgba(255,255,255,.72)}
+  @media(max-width:720px){.loop{grid-template-columns:1fr 1fr;gap:30px 18px}}
+
+  /* ---- CTA ---- */
+  .cta{padding:20vh 0 16vh;text-align:center}
+  .cta h2{font-weight:900;font-size:clamp(2.4rem,8vw,6.4rem);line-height:1;letter-spacing:-.02em}
+  .cta .btn{display:inline-block;margin-top:42px;background:var(--deep);color:#fff;font-family:var(--en);
+            font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;
+            padding:20px 46px;border-radius:999px;transition:transform .4s cubic-bezier(.16,1,.3,1),background .4s}
+  .cta .btn:hover{transform:translateY(-3px);background:var(--moss)}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--body);font-size:.85rem}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  footer .brand{font-family:var(--en);font-weight:900;letter-spacing:.12em;color:var(--ink)}
+
+  /* 進度條 */
+  .prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--peach);z-index:60}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+
+<nav>
+  <div class="brand">CHÉNG NÓNG</div>
+  <div class="links">
+    <a href="#about">理念</a>
+    <a href="#produce">在地物產</a>
+    <a href="#loop">共好循環</a>
+    <a href="#contact">訂餐</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="bg" data-parallax="0.25">
+    <img src="https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="在地餐盒" />
+  </div>
+  <div class="est">EST. 嘉義・朴子</div>
+  <div class="inner">
+    <div class="kicker" style="color:rgba(255,255,255,.78);margin-bottom:18px">低碳里程餐盒</div>
+    <h1>
+      <span><i>一個便當，</i></span>
+      <span><i>吃下整片</i></span>
+      <span><i>產地。</i></span>
+    </h1>
+    <p class="sub">產地多在二十公里內，有的五公里、三公里。讓在地農民、長者與青年，圍成一個共好的圈。</p>
+  </div>
+</header>
+
+<!-- 理念 -->
+<section class="statement wrap" id="about">
+  <p class="kicker reveal">Food that feeds the land</p>
+  <h2 class="reveal d1">食物，是把<em>土地</em>、<br>把<em>人</em>重新接起來的方式。</h2>
+  <p class="note reveal d2">我們不從大道理開始。從一塊在地的菜、一位種它的長輩、一個願意回鄉的青年開始——讓每一餐，都養回這片土地。</p>
+</section>
+
+<!-- 數字 -->
+<section class="stats wrap">
+  <div class="stat reveal"><div class="n">20<span style="font-size:.4em">km</span></div><div class="l">主要產地半徑<br>低碳里程，從產地到餐桌</div></div>
+  <div class="stat reveal d1"><div class="n">100%</div><div class="l">在地小農食材<br>當季、現採、看得見來源</div></div>
+  <div class="stat reveal d2"><div class="n">3+</div><div class="l">一起共好的世代<br>長者・青年・在地家庭</div></div>
+</section>
+
+<!-- 大圖視差 -->
+<section class="feature">
+  <div class="bg" data-parallax="0.18">
+    <img src="https://images.pexels.com/photos/616401/pexels-photo-616401.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="當季蔬食" />
+  </div>
+  <div class="copy">
+    <h3 class="reveal">當季，<br>就是最好的味道。</h3>
+    <p class="reveal d1">不追進口、不靠長途冷鏈。盛產什麼，餐盒裡就是什麼——這是土地的時序，也是最誠實的鮮度。</p>
+  </div>
+</section>
+
+<!-- 物產三欄 -->
+<section class="produce wrap" id="produce">
+  <div class="head">
+    <div>
+      <p class="kicker reveal">From our neighbours</p>
+      <h3 class="reveal d1">來自隔壁田的，<br>當季在地物產。</h3>
+    </div>
+    <p class="reveal d2" style="max-width:320px;color:var(--body);line-height:1.8;font-size:.96rem">每一樣，都查得到是誰種的、種在哪裡、走了多遠才到你碗裡。</p>
+  </div>
+  <div class="cards">
+    <article class="card reveal">
+      <div class="ph"><img src="https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=900" alt="在地時蔬" /></div>
+      <div class="tx"><div class="idx">01</div><h4>在地時蔬</h4><p>清晨採、中午上桌。盛產季什麼最甜，餐盒就用什麼。</p></div>
+    </article>
+    <article class="card reveal d1">
+      <div class="ph"><img src="https://images.pexels.com/photos/1656663/pexels-photo-1656663.jpeg?auto=compress&cs=tinysrgb&w=900" alt="田裡根莖" /></div>
+      <div class="tx"><div class="idx">02</div><h4>田裡現拔</h4><p>當令根莖，帶著土氣。清晨從田裡拔，不過夜就上桌。</p></div>
+    </article>
+    <article class="card reveal d2">
+      <div class="ph"><img src="https://images.pexels.com/photos/1640774/pexels-photo-1640774.jpeg?auto=compress&cs=tinysrgb&w=900" alt="今日餐盒" /></div>
+      <div class="tx"><div class="idx">03</div><h4>今日餐盒</h4><p>當季食材，當天現做。一盒裡，吃得到整片產地。</p></div>
+    </article>
+  </div>
+</section>
+
+<!-- 共好循環 -->
+<section class="circle" id="loop">
+  <div class="wrap">
+    <p class="kicker">The good cycle</p>
+    <h3>讓一個便當，養活一整個地方支持系統。</h3>
+    <div class="loop">
+      <div class="step reveal"><div class="s">01</div><h5>在地採購</h5><p>向二十公里內的小農買菜，把錢留在地方。</p></div>
+      <div class="step reveal d1"><div class="s">02</div><h5>共同備餐</h5><p>農村閒置人力、長者一起種菜、備料、做餐。</p></div>
+      <div class="step reveal d2"><div class="s">03</div><h5>低碳上桌</h5><p>短程配送，減少里程，餐盒回收循環使用。</p></div>
+      <div class="step reveal d3"><div class="s">04</div><h5>共好回流</h5><p>收益回到農民與長者，撐起在地的下一餐。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta wrap" id="contact">
+  <p class="kicker reveal" style="text-align:center">Order today</p>
+  <h2 class="reveal d1">今天，<br>吃一口土地。</h2>
+  <a class="btn reveal d2" href="#">立即訂餐 →</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="brand">誠農食堂・CHÉNG NÓNG</span>
+    <span>嘉義縣朴子市中正路　｜　低碳里程餐盒</span>
+    <span>© 2026 誠農食堂</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+  // ---- 平滑滾動 (Lenis) ----
+  const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  // 導覽列錨點也走平滑
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',e=>{ e.preventDefault();
+      const el=document.querySelector(a.getAttribute('href')); if(el) lenis.scrollTo(el,{offset:-10}); });
+  });
+
+  // ---- 進場：Hero 標題上拉 ----
+  requestAnimationFrame(()=>document.getElementById('hero').classList.add('show'));
+
+  // ---- 滾動淡入 (IntersectionObserver) ----
+  const io = new IntersectionObserver((es)=>{
+    es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+  },{ threshold:0.18 });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // ---- 視差 + 進度條 + 動態分頁標題 ----
+  const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+  const prog = document.getElementById('prog');
+  const titles = [
+    ['#hero','誠農食堂 ｜ 低碳里程餐盒'],
+    ['#about','誠農 ｜ 食物把土地接起來'],
+    ['#produce','誠農 ｜ 來自隔壁田的物產'],
+    ['#loop','誠農 ｜ 共好循環'],
+    ['#contact','誠農 ｜ 今天吃一口土地'],
+  ].map(([s,t])=>({el:document.querySelector(s),t}));
+  let curTitle='';
+
+  lenis.on('scroll',({scroll})=>{
+    // 視差
+    parallaxEls.forEach(el=>{
+      const sp=parseFloat(el.dataset.parallax)||0.2;
+      const r=el.parentElement.getBoundingClientRect();
+      const off=(r.top+r.height/2 - window.innerHeight/2)*sp;
+      el.style.transform=`translate3d(0,${-off}px,0)`;
+    });
+    // 進度條
+    const max=document.body.scrollHeight-window.innerHeight;
+    prog.style.width=(scroll/max*100)+'%';
+    // 動態標題
+    const mid=scroll+window.innerHeight*0.4;
+    let best=titles[0];
+    titles.forEach(o=>{ if(o.el && o.el.offsetTop<=mid) best=o; });
+    if(best.t!==curTitle){ curTitle=best.t; document.title=best.t; }
+  });
+
+  // 圖片載入失敗 → 用品牌色漸層補位，畫面不破
+  document.querySelectorAll('img').forEach(img=>{
+    img.addEventListener('error',()=>{
+      const p=img.parentElement;
+      p.style.background='linear-gradient(135deg,#344949,#557571)';
+      img.style.display='none';
+    });
+  });
+</script>
+</body>
+</html>
